@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'
 
 const UpdateProduct = () => {
@@ -6,26 +6,25 @@ const UpdateProduct = () => {
     const [price, setPrice] = React.useState('');
     const [category, setCategory] = React.useState('');
     const [company, setCompnay] = React.useState('');
-    const params = useParams();
+    const { id: productId } = useParams();
     const navigate = useNavigate();
 
-    useEffect(() => {
-        getProductDetails();
-    }, [params.id]);
-
-    const getProductDetails = async () => {
-        console.warn(params)
-        let result = await fetch(`http://localhost:5000/product/${params.id}`);
+    const getProductDetails = useCallback(async () => {
+        let result = await fetch(`http://localhost:5000/product/${productId}`);
         result = await result.json();
         setName(result.name);
         setPrice(result.price);
         setCategory(result.category);
         setCompnay(result.company)
-    }
+    }, [productId]);
+
+    useEffect(() => {
+        getProductDetails();
+    }, [getProductDetails]);
 
     const updateProduct = async () => {
         console.warn(name, price, category, company)
-        let result = await fetch(`http://localhost:5000/product/${params.id}`, {
+        let result = await fetch(`http://localhost:5000/product/${productId}`, {
             method: 'Put',
             body: JSON.stringify({ name, price, category, company }),
             headers: {
