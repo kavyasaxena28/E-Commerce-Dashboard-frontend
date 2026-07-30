@@ -1,4 +1,5 @@
 import React from 'react';
+import logo from "../assets/logo.png";
 import {
     Link, useNavigate
 } from 'react-router-dom';
@@ -11,10 +12,22 @@ const Nav = () => {
     }
     return (
         <div>
+            {
             <img
-            alt='logo'
-            className='logo'
-             src='https://yt3.ggpht.com/ytc/AKedOLR09bCpy_XTq2scU91URc0pWG0EqS_Yc_Zg-r9pBQ=s900-c-k-c0x00ffffff-no-rj' />
+  src={logo}
+  alt="Logo"
+  style={{
+    width: "60px",
+    height: "60px",
+    background: "red"
+  }}
+/> /* <img
+  src={logo}
+  alt="E-Commerce Dashboard"
+  className="logo"
+/>
+
+ */}
             {
                 auth ?
 
