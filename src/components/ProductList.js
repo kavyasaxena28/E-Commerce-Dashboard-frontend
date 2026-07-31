@@ -8,7 +8,7 @@ const ProductList = () => {
     }, []);
 
     const getProducts = async () => {
-        let result = await fetch('https://e-commerce-dashboard-backend-8bhd.onrender.com',{
+        let result = await fetch('https://e-commerce-dashboard-backend-8bhd.onrender.com/products',{
             headers:{
                 authorization:JSON.parse(localStorage.getItem('token'))
             }
@@ -19,7 +19,7 @@ const ProductList = () => {
 
     const deleteProduct = async (id) => {
         console.warn(id)
-        let result = await fetch(`https://e-commerce-dashboard-backend-8bhd.onrender.com/search/${id}`, {
+        let result = await fetch(`https://e-commerce-dashboard-backend-8bhd.onrender.com/product/${id}`, {
             method: "Delete"
         });
         result = await result.json();
