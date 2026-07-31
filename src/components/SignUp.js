@@ -19,9 +19,7 @@ const SignUp = () => {
             method: 'post',
             body: JSON.stringify({ name, email, password }),
             headers: {
-                'Content-Type': 'application/json':wq
-                :x
-                
+                'Content-Type': 'application/json',
             }
         });
         result = await result.json();
