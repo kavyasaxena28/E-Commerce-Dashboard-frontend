@@ -10,7 +10,7 @@ const UpdateProduct = () => {
     const navigate = useNavigate();
 
     const getProductDetails = useCallback(async () => {
-        let result = await fetch(`http://localhost:5000/product/${productId}`);
+        let result = await fetch(`https://e-commerce-dashboard-backend-8bhd.onrender.com/product/${productId}`);
         result = await result.json();
         setName(result.name);
         setPrice(result.price);
@@ -24,7 +24,7 @@ const UpdateProduct = () => {
 
     const updateProduct = async () => {
         console.warn(name, price, category, company)
-        let result = await fetch(`http://localhost:5000/product/${productId}`, {
+        let result = await fetch(`https://e-commerce-dashboard-backend-8bhd.onrender.com/product/${productId}`, {
             method: 'Put',
             body: JSON.stringify({ name, price, category, company }),
             headers: {
